@@ -1,0 +1,439 @@
+# DataGym
+
+> Free browser-based SQL practice platform: 300 problems and topic lessons. Queries run directly in your browser on PostgreSQL and SQLite, with hidden test cases and performance checks on every problem. No sign-up required.
+
+- Problem list: https://datagym.uz/en/problems/ (filter example: `?topic=join&diff=Easy`)
+- Lessons: https://datagym.uz/en/learn/
+- Playground (free-form SQL with lesson databases, custom schemas, CSV import, and PostgreSQL vs SQLite comparison): https://datagym.uz/en/playground/
+- 30 days to SQL analyst (daily reading + 2 problems): https://datagym.uz/en/plan/
+- Interview mode (3 problems, 45 minutes, realistic scenarios): https://datagym.uz/en/interview/
+- Each problem page includes the statement, table schema, sample test, SQL editor (Run / Submit), and a step-by-step solution walkthrough.
+
+## SELECT and WHERE
+
+- [Lesson: SQL SELECT and WHERE](https://datagym.uz/en/learn/select/): Pull the columns and rows you need from a table: conditions, IN, BETWEEN, LIKE, NULL, sorting, LIMIT, and CASE.
+  - [1. SELECT and WHERE](https://datagym.uz/en/learn/select/)
+  - [2. AND, OR, IN, BETWEEN, LIKE](https://datagym.uz/en/learn/select/shartlar/)
+  - [3. NULL and DISTINCT](https://datagym.uz/en/learn/select/null/)
+  - [4. Sorting, LIMIT, and CASE](https://datagym.uz/en/learn/select/saralash/)
+  - [5. Division and execution order](https://datagym.uz/en/learn/select/tartib/)
+- [Customers from Tashkent](https://datagym.uz/en/problems/sel-01/) (Easy): Find all customers in customers who live in Tashkent — rows where city is exactly 'Toshkent'.
+- [Expensive products](https://datagym.uz/en/problems/sel-02/) (Easy): Find products priced strictly above 100,000. A product priced at exactly 100,000 does not count.
+- [Price range](https://datagym.uz/en/problems/sel-03/) (Easy): Find products priced from 50,000 to 150,000, inclusive of both endpoints (products at 50,000 and 150,000 are included).
+- [Customers in three cities](https://datagym.uz/en/problems/sel-05/) (Easy): Find customers who live in 'Toshkent', 'Samarqand', or 'Buxoro'.
+- [In-stock expensive products](https://datagym.uz/en/problems/sel-06/) (Easy): Find products that are currently in stock (stock greater than 0) and priced at least 50,000.
+- [Unique cities](https://datagym.uz/en/problems/sel-07/) (Easy): List all cities where customers live, returning each city once. Ignore customers whose city is NULL.
+- [Top 3 most expensive products](https://datagym.uz/en/problems/sel-08/) (Easy): Find the 3 most expensive products, ordered from highest to lowest price. When prices tie, put the smaller id first.
+- [High-value order lines](https://datagym.uz/en/problems/sel-09/) (Easy): Each order line has a unit price and quantity. Its line total is price quantity.
+- [Ungraded olympiad papers](https://datagym.uz/en/problems/sel-21/) (Easy): At a regional math olympiad, judges grade each submission and enter a score in works. Papers that haven't been graded yet have score = NULL.
+- [Tashkent city license plates](https://datagym.uz/en/problems/sel-22/) (Easy): The first two digits of a license plate identify the region: 01 for Tashkent city, 10 for Tashkent region, 30 for Samarqand, 40 for Farg'ona, and so on. Plat…
+- [Customers with an actual phone number](https://datagym.uz/en/problems/sel-13/) (Medium): Find customers who actually provided a phone number. Treat all of the following as missing:
+- [Orders in March](https://datagym.uz/en/problems/sel-14/) (Medium): Find all orders placed in March 2024 (from March 1 through March 31, inclusive).
+- [Pagination](https://datagym.uz/en/problems/sel-15/) (Medium): An online store displays products from cheapest to most expensive, 5 products per page. Ties in price are broken by smaller id first.
+- [Price tiers](https://datagym.uz/en/problems/sel-16/) (Medium): Assign each product a price tier:
+- [Preferred contact method](https://datagym.uz/en/problems/sel-17/) (Medium): Return the best way to reach each customer: their phone if present, otherwise their email, and 'yo'q' (none) if both are missing.
+- [Sanatorium vouchers](https://datagym.uz/en/problems/sel-23/) (Medium): A union awards summer sanatorium vouchers exclusively to employees of the Almalyk Mining and Metallurgical Complex (plant = 'OKMK'). An employee qualifies if…
+- [Emails from government agencies](https://datagym.uz/en/problems/sel-24/) (Medium): Incoming company emails are stored in letters. Messages from government agencies need to be logged separately.
+- [Patients eligible for penicillin](https://datagym.uz/en/problems/sel-25/) (Medium): Each patient chart records a primary allergy. Patients with no recorded allergy have NULL in that column.
+- [Student leaderboard](https://datagym.uz/en/problems/sel-19/) (Hard): Rank students from highest to lowest score. Break ties in score by smaller id first.
+- [Discounted prices](https://datagym.uz/en/problems/sel-20/) (Hard): Some products have a percentage discount (0–100). When discount is NULL, no discount applies (0%).
+
+## JOIN
+
+- [Lesson: SQL JOIN](https://datagym.uz/en/learn/join/): Combine multiple tables in one query: INNER, LEFT, RIGHT, FULL, and CROSS JOIN, self joins, NULL handling, and row multiplication pitfalls.
+  - [1. INNER JOIN](https://datagym.uz/en/learn/join/)
+  - [2. LEFT, RIGHT, and FULL JOIN](https://datagym.uz/en/learn/join/left/)
+  - [3. Joining multiple tables](https://datagym.uz/en/learn/join/kop-jadval/)
+  - [4. Self joins and other join conditions](https://datagym.uz/en/learn/join/self/)
+- [Employees and their departments](https://datagym.uz/en/problems/join-02/) (Easy): List every employee's name alongside their department name.
+- [Students, courses, and teachers](https://datagym.uz/en/problems/join-06/) (Easy): For each enrollment row in enrollments, return the student's name, the course title, and the name of the teacher assigned to that course.
+- [Customers with a large order](https://datagym.uz/en/problems/join-08/) (Easy): Find all customers who have placed at least one order of 1,000,000 or more.
+- [Unreturned library books](https://datagym.uz/en/problems/join-19/) (Easy): A library logs checkouts in loans. Books that haven't been returned yet have returndate = NULL.
+- [Flights: origin and destination](https://datagym.uz/en/problems/join-20/) (Easy): In flights, each flight's departure city (fromcityid) and arrival city (tocityid) reference cities.
+- [Cash registers with no receipts](https://datagym.uz/en/problems/join-21/) (Easy): A tax inspector is auditing store cash registers. registers lists the devices, and receipts lists issued receipts. App-paid purchases issue receipts without …
+- [Postmen per post office](https://datagym.uz/en/problems/join-22/) (Easy): Count how many postmen work at each post office. Newly opened offices with no postmen yet must still appear with 0.
+- [Newer models that got cheaper](https://datagym.uz/en/problems/join-23/) (Easy): Phones built at a local factory are listed in phones. Each model's predecessor is stored in previd (pointing to an earlier row in the same table); first-gene…
+- [Pairs of customers in the same city](https://datagym.uz/en/problems/join-09/) (Medium): Find all pairs of customers who live in the same city.
+- [Each customer's latest order](https://datagym.uz/en/problems/join-15/) (Medium): Find the most recent order for each customer.
+- [Salary above department average](https://datagym.uz/en/problems/join-16/) (Medium): Find employees whose salary is strictly higher than the average salary of their own department. Compare each employee only against their department, not the …
+- [Final exam scores](https://datagym.uz/en/problems/join-18/) (Medium): exams stores initial exam scores and retakes stores retake scores. Both tables are keyed by (studentid, subjectid), and every row in retakes has a matching r…
+- [Members who skipped the whole summer](https://datagym.uz/en/problems/join-24/) (Medium): A gym wants to offer an autumn discount to members who didn't attend a single session over the summer. bookings tracks reservations: attended = 1 means the m…
+- [Bank statement vs cash ledger](https://datagym.uz/en/problems/join-25/) (Medium): At month-end, accountant Nodira reconciles the bank statement (bank) against the company's internal ledger (ledger). Both tables identify each payment by ref…
+- [Annual vacation days](https://datagym.uz/en/problems/join-26/) (Medium): Annual leave depends on tenure. In vacationrules, employees with years between minyears and maxyears (both inclusive) receive days of leave. The top tier has…
+- [Family tree: father and grandfather](https://datagym.uz/en/problems/join-27/) (Medium): A neighborhood elder is compiling family trees in people, where each person has a birth year (born) and a fatherid pointing to another row in the same table.
+- [Teacher school swap](https://datagym.uz/en/problems/join-30/) (Medium): A district education office lets teachers swap positions. teachers lists each teacher's subject and current school. requests lists the schools a teacher woul…
+- [Customer order and payment totals](https://datagym.uz/en/problems/join-07/) (Hard): For each customer, return their total ordered amount and total paid amount.
+- [Field and fertilizer report](https://datagym.uz/en/problems/join-28/) (Hard): Agronomist Jasur needs a report showing how many kilograms of each fertilizer were applied to each field. applications logs every application (fieldid, ferti…
+- [Buildings ready for occupancy](https://datagym.uz/en/problems/join-29/) (Hard): Newly constructed buildings must pass inspections before opening. checks lists inspection types: mandatory ones have required = 1 (fire safety, gas, etc.) an…
+
+## GROUP BY
+
+- [Lesson: SQL GROUP BY](https://datagym.uz/en/learn/group/): Group rows and compute summaries: COUNT, SUM, AVG, MIN, MAX, HAVING, NULLs in aggregates, conditional counting, and avoiding double-counted joins.
+  - [1. GROUP BY](https://datagym.uz/en/learn/group/)
+  - [2. HAVING and NULL](https://datagym.uz/en/learn/group/having/)
+  - [3. Conditional counts, expressions, and JOINs](https://datagym.uz/en/learn/group/shart/)
+  - [4. Top groups and execution order](https://datagym.uz/en/learn/group/top/)
+- [Customers per city](https://datagym.uz/en/problems/grp-01/) (Easy): Count how many customers live in each city.
+- [Payroll by department](https://datagym.uz/en/problems/grp-02/) (Easy): Calculate total salary paid per department.
+- [Category price stats](https://datagym.uz/en/problems/grp-03/) (Easy): For each category, return the product count, lowest price, and highest price.
+- [Salary spread per department](https://datagym.uz/en/problems/grp-14/) (Easy): For every department with at least 2 employees, calculate the difference between its highest and lowest salary.
+- [Honorary blood donor candidates](https://datagym.uz/en/problems/grp-21/) (Easy): A blood center sends thank-you letters to donors who have donated at least 5 times. donations logs every donor visit.
+- [Students above the overall average](https://datagym.uz/en/problems/grp-09/) (Medium): grades stores students' scores across subjects. Different students may have different numbers of grades.
+- [Users active on at least two days](https://datagym.uz/en/problems/grp-10/) (Medium): logins logs every login event. A user may log in multiple times on the same day.
+- [Expensive categories](https://datagym.uz/en/problems/grp-15/) (Medium): Find all categories that satisfy both conditions:
+- [Duplicate payments](https://datagym.uz/en/problems/grp-20/) (Medium): A payment-system bug recorded some payments more than once. A duplicate group is two or more payments from the same customer, on the same day, for the exact …
+- [Too many SIM cards per passport](https://datagym.uz/en/problems/grp-22/) (Medium): A mobile carrier caps each passport at 3 SIM cards. Legacy records preserved raw casing (AB1234567 and ab1234567 are the same passport). Corporate SIM cards …
+- [Monthly rainfall](https://datagym.uz/en/problems/grp-23/) (Medium): The Samarqand weather station logs every rainfall measurement in rainfall with date (measuredon) and millimeters (mm). Multiple readings can occur on the sam…
+- [On-call doctors per ward](https://datagym.uz/en/problems/grp-24/) (Medium): A hospital assigns one on-call doctor per ward each night in duties. On nights with no assigned doctor, doctorid is NULL (covered by the ward chief).
+- [Referendum ballot tally](https://datagym.uz/en/problems/grp-25/) (Medium): A precinct commission is tallying referendum ballots in ballots. A "Yes" vote has choice = 'ha', and a "No" vote has choice = 'yoq'.
+- [Reading marathon tiers](https://datagym.uz/en/problems/grp-26/) (Medium): A school ran a reading marathon. Students logged each finished book in readings with its page count (pages). At the end, each student receives a tier based o…
+- [Bus trips with mismatched passenger counts](https://datagym.uz/en/problems/grp-28/) (Medium): Door sensors on city buses log passenger counts at every stop in passengercounts: kind = 'mindi' (boarded), kind = 'tushdi' (alighted), and people (count).
+- [Green Space: top tree-planting neighborhoods](https://datagym.uz/en/problems/grp-29/) (Medium): During the "Yashil makon" (Green Space) campaign, neighborhoods planted saplings recorded in plantings (mahalla, plantedon, saplings).
+- [Best-selling product per category](https://datagym.uz/en/problems/grp-12/) (Hard): In each category, find the product with the largest total quantity sold (sum of quantity).
+- [New customers per month](https://datagym.uz/en/problems/grp-13/) (Hard): A customer counts as "new" in the month of their first order.
+- [Products bought together](https://datagym.uz/en/problems/grp-16/) (Hard): orderitems stores the items in each order. The same product can appear in multiple rows within one order.
+- [Driver fault points](https://datagym.uz/en/problems/grp-27/) (Hard): An insurer tracks driver fault points to price policies. Each row in accidents lists two drivers (drivera, driverb) and who was at fault (guilty):
+
+## Subqueries
+
+- [Lesson: SQL Subqueries](https://datagym.uz/en/learn/subquery/): Queries inside queries: scalar subqueries, IN and NOT IN, EXISTS, correlated subqueries, derived tables in FROM, WITH, Nth highest values, and "all of them" questions.
+  - [1. Scalar subqueries and IN](https://datagym.uz/en/learn/subquery/)
+  - [2. EXISTS and correlation](https://datagym.uz/en/learn/subquery/exists/)
+  - [3. Derived tables and WITH](https://datagym.uz/en/learn/subquery/hosila/)
+  - [4. Nth highest value and relational division](https://datagym.uz/en/learn/subquery/n-chi/)
+- [Products priced above average](https://datagym.uz/en/problems/sub-01/) (Easy): Find all products whose price is strictly higher than the average price across all products. Exclude products priced right at the average.
+- [Most expensive products](https://datagym.uz/en/problems/sub-02/) (Easy): Find the most expensive product(s). If several products tie for the highest price, return all of them.
+- [Customers who placed an order](https://datagym.uz/en/problems/sub-03/) (Easy): Find all customers who have placed at least one order. Return each customer once, even if they have many orders.
+- [Orders on the latest day](https://datagym.uz/en/problems/sub-05/) (Easy): Find all orders placed on the most recent orderdate in the table (multiple orders may share that date).
+- [Orders from Tashkent customers](https://datagym.uz/en/problems/sub-06/) (Easy): Find all orders placed by customers living in Tashkent (city = 'Toshkent').
+- [Salary above department average](https://datagym.uz/en/problems/sub-07/) (Medium): Find employees whose salary is strictly higher than the average salary of their own department. Evaluate each department independently.
+- [Customers spending above average total](https://datagym.uz/en/problems/sub-10/) (Medium): A customer's total spend is the sum of their orders. Find all customers whose total spend is strictly higher than the average total spend across ordering cus…
+- [Order count per customer](https://datagym.uz/en/problems/sub-11/) (Medium): Return each customer along with their total number of orders. Customers with no orders must still appear with 0.
+- [Customers with at least 3 orders](https://datagym.uz/en/problems/sub-12/) (Medium): Find all customers who placed at least 3 orders.
+- [Each customer's latest-day orders](https://datagym.uz/en/problems/sub-15/) (Medium): For each customer, find all orders placed on their most recent orderdate. If a customer placed several orders on that day, return all of them.
+- [Teachers with no lessons in their own subject](https://datagym.uz/en/problems/sub-21/) (Medium): A school has drafted the new term schedule in lessons (class, subject, and teacherid). Unassigned classes have teacherid = NULL.
+- [Daily brigade leaders](https://datagym.uz/en/problems/sub-22/) (Medium): During cotton harvest, each evening a supervisor logs every picker's haul in pickings (picker, brigade, day, kg). Even absent pickers get a row with kg = NUL…
+- [Runner-up tender price](https://datagym.uz/en/problems/sub-23/) (Medium): A district office held a tender to repair a school roof. bids holds each bid's amount and status. Incomplete bids have status = 'rad' (rejected) and are igno…
+- [Customers who always repaid credit on time](https://datagym.uz/en/problems/sub-24/) (Medium): Shop owner Hamid digitized his store credit ledger in debts: customer, day borrowed (takenday), and day repaid (paidday, both integer day numbers). Unpaid de…
+- [Double-booked train seats](https://datagym.uz/en/problems/sub-25/) (Medium): A ticketing glitch sold some train seats twice. tickets stores one day's tickets: train, car, seat, passenger, and status ('faol' active or 'bekor' cancelled).
+- [Spending above city average](https://datagym.uz/en/problems/sub-19/) (Hard): A customer's total spend is the sum of their orders (0 if they have none). Find customers whose total spend is strictly higher than the average total spend i…
+- [Regional delivery badge](https://datagym.uz/en/problems/sub-26/) (Hard): A postal service awards a badge to any courier who has made at least one delivery to every district in their own region.
+- [Bronze medal time](https://datagym.uz/en/problems/sub-27/) (Hard): In a Navruz race, medals go to the three fastest distinct finish times: fastest gets gold, second fastest gets silver, third fastest gets bronze. Runners who…
+- [Two cheapest pharmacy prices](https://datagym.uz/en/problems/sub-28/) (Hard): A medicine-finder app highlights the two cheapest pharmacy prices for each medicine. offers stores pharmacy listings (medicine, pharmacy, price, qty). Out-of…
+- [Children who lost weight](https://datagym.uz/en/problems/sub-29/) (Hard): A kindergarten nurse weighs children monthly in checkups (childid, checkdate, weightg in grams). Absent children still get a row with weightg = NULL.
+
+## CASE, COALESCE, NULLIF
+
+- [Lesson: SQL CASE, COALESCE, NULLIF](https://datagym.uz/en/learn/case/): Conditional expressions in SQL: searched and simple CASE, branch ordering, ELSE and NULL traps, CASE in ORDER BY, WHERE, and GROUP BY, conditional aggregation and pivots, percentages, fallback values with COALESCE, guarding division by zero and empty strings with NULLIF, GREATEST and LEAST, and PostgreSQL vs SQLite differences.
+  - [1. CASE: choosing values by condition](https://datagym.uz/en/learn/case/)
+  - [2. CASE in other clauses](https://datagym.uz/en/learn/case/joylar/)
+  - [3. Conditional aggregation](https://datagym.uz/en/learn/case/agregat/)
+  - [4. COALESCE](https://datagym.uz/en/learn/case/coalesce/)
+  - [5. NULLIF, GREATEST, and LEAST](https://datagym.uz/en/learn/case/nullif/)
+- [Exam grade labels](https://datagym.uz/en/problems/case-01/) (Easy): An exam was scored out of 100. Assign each student a grade label based on score:
+- [Localized order statuses](https://datagym.uz/en/problems/case-02/) (Easy): Order status values are stored in English and need to be mapped to their Uzbek display labels:
+- [Order delivery address](https://datagym.uz/en/problems/case-03/) (Easy): At checkout, a customer can enter a deliveryaddress on the order. If left blank (NULL), ship to customers.homeaddress. If that is also NULL, the customer wil…
+- [Delivery fee calculation](https://datagym.uz/en/problems/case-04/) (Easy): An online store prices delivery using the following rules, checked in order (first match wins):
+- [Sales and returns by branch](https://datagym.uz/en/problems/case-05/) (Easy): transactions logs register activity across store branches. Each row has type ('sale' or 'return') and a positive amount.
+- [Course payments and remaining balance](https://datagym.uz/en/problems/case-06/) (Easy): At a training center, each student owes students.fee and may pay in installments stored in payments.
+- [Driving school pass rate](https://datagym.uz/en/problems/case-21/) (Easy): A driving school tracks each cohort in studygroups: students enrolled, students who dropped out, and students who passed the licensing exam on their first at…
+- [Support ticket queue order](https://datagym.uz/en/problems/case-08/) (Medium): Support agents work through tickets in strict status priority:
+- [Payment methods summary](https://datagym.uz/en/problems/case-10/) (Medium): A store logs each payment's method: 'card', 'cash', other methods ('transfer', 'payme', etc.), or NULL from legacy registers.
+- [User display name](https://datagym.uz/en/problems/case-11/) (Medium): Every forum user has a username, while nickname and firstname are optional. Display a user's nickname if present, otherwise firstname, otherwise username.
+- [Best exam attempt](https://datagym.uz/en/problems/case-13/) (Medium): Students may take an exam twice, and only the higher score counts. exams stores attempt1 and attempt2 (NULL if the student missed that attempt).
+- [Overtime shift pay](https://datagym.uz/en/problems/case-14/) (Medium): Warehouse employees work shifts logged in shifts (hours). Each employee's hourlyrate is in employees.
+- [Products due for restocking](https://datagym.uz/en/problems/case-15/) (Medium): A supermarket tracks each product's stock and average dailysales. Target safety-stock days depend on category:
+- [Bank credit limit](https://datagym.uz/en/problems/case-16/) (Medium): A bank sets each client's credit limit in two steps:
+- [Bakery shift output](https://datagym.uz/en/problems/case-22/) (Medium): A bakery logs every batch of bread pulled from the oven in batches: baker, hour (0–23), and loaves.
+- [School entrance exam success rate](https://datagym.uz/en/problems/case-23/) (Medium): A regional education office is analyzing university entrance exam (applicants) results: school, track ('grant' scholarship or 'kontrakt' tuition), and score …
+- [Exam breakdown by subject](https://datagym.uz/en/problems/case-17/) (Hard): A school is summarizing term exam results (score from 0 to 100; NULL if absent). Grade tiers: 86+ excellent, 71–85 good, 56–70 satisfactory, 55 and below fai…
+- [Taxi fare calculation](https://datagym.uz/en/problems/case-18/) (Hard): A taxi service calculates ride fares in four steps:
+- [Current order status from event log](https://datagym.uz/en/problems/case-19/) (Hard): An online store logs every order lifecycle event in events (orderid, step, happenedat). Steps include 'created', 'paid', 'shipped', 'delivered', and 'cancell…
+- [Customer contact data quality](https://datagym.uz/en/problems/case-20/) (Hard): Marketing is auditing customers before an SMS and email campaign. Imported data has leading/trailing spaces around city names, and missing fields appear as N…
+
+## Window functions
+
+- [Lesson: SQL Window functions](https://datagym.uz/en/learn/window/): Computing across rows without collapsing them: OVER and PARTITION BY, running totals, ROW_NUMBER, RANK, DENSE_RANK, top-N per group, LAG and LEAD, frames (ROWS and RANGE), the LAST_VALUE trap, NTILE, shares, and consecutive days.
+  - [1. OVER and PARTITION BY](https://datagym.uz/en/learn/window/)
+  - [2. Ranking functions](https://datagym.uz/en/learn/window/rank/)
+  - [3. LAG, LEAD, and frames](https://datagym.uz/en/learn/window/lag-lead/)
+  - [4. NTILE, shares, and GROUP BY](https://datagym.uz/en/learn/window/ulush/)
+  - [5. Consecutive days](https://datagym.uz/en/learn/window/orollar/)
+- [Customer total spend alongside each order](https://datagym.uz/en/problems/win-03/) (Easy): Attach each customer's total spend across all their orders to every row in orders.
+- [First employee hired per department](https://datagym.uz/en/problems/win-07/) (Easy): From employees, find the earliest-hired employee in each department.
+- [Service center queue numbers](https://datagym.uz/en/problems/win-22/) (Easy): A public service center's electronic queue went down and staff need to assign queue numbers manually from visitors: arrival time (arrived as 'HH:MM') and pri…
+- [Passengers on board the bus](https://datagym.uz/en/problems/win-23/) (Easy): Bus drivers record how many passengers boarded (goton) and got off (gotoff) at each stop in stops (trip, stopno). Every trip starts empty.
+- [River water level changes](https://datagym.uz/en/problems/win-24/) (Easy): Hydrology stations record river levels in levels (post, integer day, levelcm). Measurements aren't taken every day — gaps exist.
+- [Math olympiad standings](https://datagym.uz/en/problems/win-25/) (Easy): District math olympiad results record each student's grade, points, and submission time in minutes.
+- [Top-selling product each month](https://datagym.uz/en/problems/win-08/) (Medium): sales logs product sales: month ('2024-03' format), product, and qty. The same product can appear in multiple rows within one month.
+- [Days between consecutive orders](https://datagym.uz/en/problems/win-10/) (Medium): orders logs customer orders by integer day. Note that id does not guarantee chronological order because orders may be backfilled.
+- [Days when price increased](https://datagym.uz/en/problems/win-11/) (Medium): pricehistory records product prices on specific days (at most one row per product per day; gaps between days are possible).
+- [Share of regional sales](https://datagym.uz/en/problems/win-12/) (Medium): sales stores individual sales amounts by region.
+- [Splitting students into quartiles](https://datagym.uz/en/problems/win-14/) (Medium): Divide students into 4 equal-sized groups from highest score (1) to lowest (4), breaking score ties by smaller id first.
+- [Subscription plan validity period](https://datagym.uz/en/problems/win-15/) (Medium): planchanges records when users switched plans: on day, a user moved to plan, which remained active until their next switch.
+- [Melon festival winners](https://datagym.uz/en/problems/win-21/) (Medium): At the Khorezm melon festival, the heaviest melons in each variety win prizes (melons: farmer, variety, weightg in grams).
+- [Rolling fuel consumption](https://datagym.uz/en/problems/win-26/) (Medium): A trucking fleet tracks fuel fills in refuels: truck, day, liters filled, and km driven since the previous fill (at most one fill per truck per day).
+- [Dormitory room allocation](https://datagym.uz/en/problems/win-27/) (Medium): Each university faculty has a fixed quota of dorm beds (faculties.beds). applicants lists applicants with their facultyid and home distance (distancekm).
+- [First and last payment per customer](https://datagym.uz/en/problems/win-17/) (Hard): payments stores customer payments by day. Same-day payments occurred in id order, though id does not reflect order across different days.
+- [Forward-filling missing meter readings](https://datagym.uz/en/problems/win-18/) (Hard): readings stores daily meter readings where missed days have value = NULL.
+- [First day an account balance went negative](https://datagym.uz/en/problems/win-20/) (Hard): transactions logs account credits (positive amount) and debits (negative amount). Every account starts at balance 0, and transactions execute in (day, id) or…
+- [Longest daily target streak](https://datagym.uz/en/problems/win-28/) (Hard): Taxi drivers have a daily revenue target of 300,000 (sum of fare across all trips on a given day).
+- [Median market price per product](https://datagym.uz/en/problems/win-29/) (Hard): Inspectors monitor prices across stalls at Chorsu Bazaar in pricechecks (product, stall, integer day, price). A stall may be checked on multiple days — use o…
+
+## CTEs (WITH)
+
+- [Lesson: SQL CTEs (WITH)](https://datagym.uz/en/learn/cte/): Breaking queries into steps: WITH, multiple CTEs, recursive CTEs and termination conditions, generating number and month sequences, walking trees, graphs with cycles, UNION vs UNION ALL, stepping through strings character by character, and dialect differences.
+  - [1. WITH](https://datagym.uz/en/learn/cte/)
+  - [2. Recursive CTEs](https://datagym.uz/en/learn/cte/rekursiv/)
+  - [3. Trees and cycles](https://datagym.uz/en/learn/cte/daraxt/)
+  - [4. Strings and dialects](https://datagym.uz/en/learn/cte/satr/)
+- [Managers who met their target](https://datagym.uz/en/problems/cte-01/) (Easy): The sales table holds individual deals made by managers, and targets stores each manager's quota.
+- [City with the most orders](https://datagym.uz/en/problems/cte-03/) (Easy): Count how many orders customers from each city have placed in total, and find the city with the most orders. If multiple cities tie for first, return all of …
+- [Department share of payroll](https://datagym.uz/en/problems/cte-04/) (Easy): Find each department's payroll (the sum of salaries in that department) and calculate what percentage of total company payroll it represents. Round the perce…
+- [Monthly order report](https://datagym.uz/en/problems/cte-05/) (Easy): The orders table holds one year of orders, where month is the month number (1 through 12).
+- [Medication dosing schedule](https://datagym.uz/en/problems/cte-21/) (Easy): A doctor prescribes antibiotics to patients. Each row in prescriptions gives the patient, the hour of the first dose on day 1 of treatment (starthour, 0 to 2…
+- [Tree planting schedule](https://datagym.uz/en/problems/cte-22/) (Easy): During a neighborhood planting drive, trees are planted along streets. Each row in plans defines a street's schedule: firstday trees are planted on day 1, an…
+- [Daily sales including empty days](https://datagym.uz/en/problems/cte-07/) (Medium): The sales table records sales by day (an integer day number).
+- [Depth in the org hierarchy](https://datagym.uz/en/problems/cte-08/) (Medium): In employees, managerid points to each employee's direct manager, or NULL if they have none. The management chain has no cycles.
+- [Full category path](https://datagym.uz/en/problems/cte-09/) (Medium): The categories table stores a category tree where parentid points to the parent category (NULL for top-level categories). There are no cycles.
+- [Customers who spent more in February](https://datagym.uz/en/problems/cte-11/) (Medium): Find customers who placed orders in both January and February 2024, and keep only those whose total February spending was strictly greater than their January…
+- [New and returning users](https://datagym.uz/en/problems/cte-12/) (Medium): The logins table records site logins, where day is a day number. A user may log in multiple times on the same day.
+- [Top executive](https://datagym.uz/en/problems/cte-13/) (Medium): In employees, managerid is the direct manager, or NULL if the employee has none. There are no cycles.
+- [Total team size](https://datagym.uz/en/problems/cte-15/) (Medium): In employees, managerid is the direct manager. There are no cycles.
+- [Rent indexation schedule](https://datagym.uz/en/problems/cte-23/) (Medium): A shopping mall leases retail space to shops. The leases table stores each contract: tenant, first-year monthly rent (rent, in UZS), annual indexation rate (…
+- [Cyrillic to Latin transliteration](https://datagym.uz/en/problems/cte-24/) (Medium): A district library is converting its old catalog to Latin script. The words table holds lowercase Cyrillic words, and letters maps each Cyrillic letter (cyr)…
+- [Tag counts across posts](https://datagym.uz/en/problems/cte-16/) (Hard): Each post's tags are stored as a single comma-separated string, like sql,join,cte. There are no spaces, and a tag never repeats within the same post.
+- [Raw materials for a product](https://datagym.uz/en/problems/cte-17/) (Hard): A factory assembles products out of parts. Each row in bom says that building one unit of part parent requires qty units of child. A child part can itself be…
+- [Fewest flights from Tashkent](https://datagym.uz/en/problems/cte-18/) (Hard): The flights table lists direct one-way flights from src to dst. Routes can contain cycles, such as A - B - A.
+- [Department payroll including sub-departments](https://datagym.uz/en/problems/cte-19/) (Hard): Company departments form a tree: departments.parentid points to the parent department (NULL at the top). There are no cycles. Employees can belong to any dep…
+- [Months to pay off a loan](https://datagym.uz/en/problems/cte-20/) (Hard): The loans table stores loans: principal is the initial amount, rate is the monthly interest rate (percent), and payment is the monthly payment.
+
+## String functions
+
+- [Lesson: SQL String functions](https://datagym.uz/en/learn/string/): Working with text in SQL: concatenation and the NULL trap, LENGTH, SUBSTR, UPPER and LOWER, TRIM, REPLACE, LIKE, finding character positions (INSTR and STRPOS), STRING_AGG, pattern validation, and PostgreSQL vs SQLite differences.
+  - [1. Concatenation and length](https://datagym.uz/en/learn/string/)
+  - [2. SUBSTR and letter case](https://datagym.uz/en/learn/string/substr/)
+  - [3. TRIM, REPLACE, and LIKE](https://datagym.uz/en/learn/string/tozalash/)
+  - [4. Finding characters and aggregating text](https://datagym.uz/en/learn/string/qidirish/)
+  - [5. Patterns and last delimiter](https://datagym.uz/en/learn/string/andoza/)
+- [First and last name](https://datagym.uz/en/problems/str-01/) (Easy): In employees, each employee's firstname and lastname are stored in separate columns. Combine them into one string for a report: first name, a single space, t…
+- [Products with long names](https://datagym.uz/en/problems/str-02/) (Easy): A store is printing new price tags that fit 12 characters, so any product with a longer name needs to be shortened.
+- [Clean phone numbers](https://datagym.uz/en/problems/str-03/) (Easy): Customers entered phone numbers in mixed formats like +998 90 123-45-67 and +998-93-555-12-34. The SMS gateway expects no separators: +998901234567.
+- [SKU prefix](https://datagym.uz/en/problems/str-05/) (Easy): Each warehouse product has a sku starting with a country prefix, such as UZ-1001, KZ-2001, or RU-5001. All SKUs are uppercase.
+- [Mask card numbers](https://datagym.uz/en/problems/str-06/) (Easy): The app displays a customer's cards without revealing full numbers. Each number in cards is a 16-digit string with no spaces, such as 8600123456781234.
+- [Signature line name](https://datagym.uz/en/problems/str-21/) (Easy): Official letters print a shortened name below the signature line: uppercase initials of the first and middle name, followed by the last name. For Aziz Baxtiy…
+- [Email username](https://datagym.uz/en/problems/str-07/) (Medium): The users table stores email addresses, each containing exactly one @. The username (login) is the part before @: for aziz.karimov@gmail.com, it is aziz.kari…
+- [Users per email domain](https://datagym.uz/en/problems/str-08/) (Medium): An email domain is the part after @, and every non-null email contains exactly one @. Users typed domains in mixed case, so Ali@Gmail.com and vali@gmail.com …
+- [Normalize city names](https://datagym.uz/en/problems/str-09/) (Medium): Customers typed their city manually, producing messy variants like 'Toshkent', ' toshkent', and 'TOSHKENT '. Stripping leading and trailing spaces and lowerc…
+- [Count tags per post](https://datagym.uz/en/problems/str-10/) (Medium): Each post stores comma-separated tags in tags, such as 'sql,join,cte'. There are no spaces, no consecutive commas, and no leading or trailing commas. Posts w…
+- [Zero-padded order code](https://datagym.uz/en/problems/str-11/) (Medium): Every receipt prints an order code made of 'ORD-' followed by the order id padded with leading zeros to 5 digits: order 42 becomes ORD-00042, and order 12345…
+- [Formatted full address](https://datagym.uz/en/problems/str-13/) (Medium): The addresses table stores each address across separate columns. city is always present, while street and house may be NULL.
+- [Truncate long titles](https://datagym.uz/en/problems/str-15/) (Medium): In an article feed, titles may not exceed 20 characters. Longer titles are shortened to their first 17 characters plus ... (20 characters total). Titles of 2…
+- [Monday class schedule](https://datagym.uz/en/problems/str-22/) (Medium): Every Sunday evening a school sends parents the next day's schedule — one row per class, listing Monday's subjects in lesson order separated by ', ' (for exa…
+- [Leaked promo codes](https://datagym.uz/en/problems/str-23/) (Medium): During a spring promotion, loyal customers received personal promo codes by SMS. Each code was meant for one person — if another customer redeemed it too, th…
+- [File extension](https://datagym.uz/en/problems/str-17/) (Hard): The files table holds uploaded filenames. Find each file's extension: the part after the last dot, in lowercase.
+- [Domain from URL](https://datagym.uz/en/problems/str-19/) (Hard): The visits table records referring URLs in url. Each URL starts with http:// or https://, followed by a domain, and optionally a / and path. All URLs are low…
+- [Most popular email provider](https://datagym.uz/en/problems/str-20/) (Hard): Which email provider is most popular among users? The provider is the domain after @. Emails may have mixed casing (Malika@GMAIL.com and ali@gmail.com are bo…
+- [License plate validation](https://datagym.uz/en/problems/str-24/) (Hard): A parking garage camera reads incoming Uzbekistan license plates and stores them without spaces. Valid plates follow one of two formats:
+- [Passport display name](https://datagym.uz/en/problems/str-25/) (Hard): A banking app scans customer names from passports, which put surname first and usually in all caps: KARIMOV AZIZ. Older entries were typed manually with mixe…
+
+## Date and time functions
+
+- [Lesson: SQL Date and time functions](https://datagym.uz/en/learn/date/): Working with dates and timestamps: DATE and TIMESTAMP, ranges and the BETWEEN trap, extracting year, month, quarter, and weekday (EXTRACT and strftime), grouping by month, TO_CHAR, adding days and months, month-end traps, days and hours between dates, generating calendars, consecutive days, and PostgreSQL vs SQLite differences.
+  - [1. Storage and ranges](https://datagym.uz/en/learn/date/)
+  - [2. Year, month, and week](https://datagym.uz/en/learn/date/qismlar/)
+  - [3. Time and adding days](https://datagym.uz/en/learn/date/vaqt/)
+  - [4. Differences and adding months](https://datagym.uz/en/learn/date/farq/)
+  - [5. Calendars and consecutive days](https://datagym.uz/en/learn/date/kalendar/)
+- [March orders](https://datagym.uz/en/problems/dt-01/) (Easy): The orders table stores shop orders with a timestamp column createdat, such as 2024-03-14 13:40:00.
+- [Signups per year](https://datagym.uz/en/problems/dt-02/) (Easy): The users table lists accounts registered on a learning portal, with registeredon recording the signup date.
+- [Weekend orders](https://datagym.uz/en/problems/dt-03/) (Easy): The orders table records online store orders with orderdate.
+- [Delivery time in days](https://datagym.uz/en/problems/dt-04/) (Easy): The orders table stores orderedon and deliveredon dates. If an order has not been delivered yet, deliveredon is NULL.
+- [Overdue library books](https://datagym.uz/en/problems/dt-05/) (Easy): A library's loans table tracks borrowed books: member, book, duedate, and returnedon (NULL if still checked out).
+- [May birthdays](https://datagym.uz/en/problems/dt-06/) (Easy): The employees table stores each employee's birthdate (which may be NULL).
+- [New customers per month](https://datagym.uz/en/problems/dt-08/) (Medium): The orders table records customer orders. A customer counts as a new customer in the month of their very first order; purchases in later months do not make t…
+- [Revenue by day of the week](https://datagym.uz/en/problems/dt-09/) (Medium): The sales table holds cinema box-office receipts (saledate and amount), with possibly multiple rows per day.
+- [Busiest taxi hours](https://datagym.uz/en/problems/dt-10/) (Medium): The rides table logs taxi trips with startedat (date and time) and fare.
+- [Late deliveries](https://datagym.uz/en/problems/dt-11/) (Medium): The deliveries table records e-commerce shipments: customer, promiseddate, and delivereddate (NULL if still in transit).
+- [Quarterly revenue](https://datagym.uz/en/problems/dt-13/) (Medium): The payments table stores clinic payments with paidon (date) and amount.
+- [After-hours support tickets](https://datagym.uz/en/problems/dt-14/) (Medium): A bank's support desk operates Monday through Friday from 09:00 to 18:00 — 09:00:00 is within working hours, while 18:00:00 is after hours. The tickets table…
+- [Average ticket resolution time](https://datagym.uz/en/problems/dt-15/) (Medium): A clinic call center stores support tickets in tickets: operator, createdat, and closedat (NULL if still open).
+- [Barbershop monthly ledger](https://datagym.uz/en/problems/dt-21/) (Medium): A barbershop owner tracks appointments in visits: barber, startsat (date and time), price, and status — either 'done' or 'cancelled'.
+- [Active gym members last week](https://datagym.uz/en/problems/dt-22/) (Medium): A gym turnstile logs every card swipe in entries (enteredat, date and time), linked to members.
+- [Subscription end date](https://datagym.uz/en/problems/dt-16/) (Hard): Gym memberships are stored in subscriptions with startdate and duration in months.
+- [Days with no sales](https://datagym.uz/en/problems/dt-18/) (Hard): Store sales are logged in sales with timestamp soldat.
+- [Working days per task](https://datagym.uz/en/problems/dt-19/) (Hard): The tasks table records each task's startdate and enddate (both inclusive), and holidays lists public holidays.
+- [Merge nightly stays into bookings](https://datagym.uz/en/problems/dt-23/) (Hard): A guesthouse in Xiva receives online bookings exported as one row per night in nights: room, guest, and night (2024-03-30 means staying the night of March 30…
+- [Monthly rent balance](https://datagym.uz/en/problems/dt-24/) (Hard): A landlord rents out several apartments in Chilonzor. tenants lists each tenant's monthly rent (in UZS) and move-in date (movedin). payments records each pay…
+
+## UNION, INTERSECT, EXCEPT
+
+- [Lesson: SQL UNION, INTERSECT, EXCEPT](https://datagym.uz/en/learn/union/): Set operations in SQL: stacking results with UNION and UNION ALL, common rows with INTERSECT, differences with EXCEPT, column and type rules, ORDER BY and LIMIT, total rows, NULL equality, INTERSECT ALL and EXCEPT ALL, precedence, symmetric difference, "all of them" queries, and PostgreSQL vs SQLite differences.
+  - [1. UNION and UNION ALL](https://datagym.uz/en/learn/union/)
+  - [2. Columns and sorting](https://datagym.uz/en/learn/union/qoidalar/)
+  - [3. INTERSECT and EXCEPT](https://datagym.uz/en/learn/union/intersect/)
+  - [4. ALL, precedence, and symmetric difference](https://datagym.uz/en/learn/union/murakkab/)
+  - [5. Relational division and choosing the right tool](https://datagym.uz/en/learn/union/qaysi/)
+- [All cities](https://datagym.uz/en/problems/set-01/) (Easy): A company wants to list every city where it operates. Both customers and suppliers have a city column.
+- [Combined phone directory](https://datagym.uz/en/problems/set-02/) (Easy): A store wants a single phone directory combining employees and customers. Every row from both tables must be kept — even if the same customer appears twice i…
+- [Enrolled in both courses](https://datagym.uz/en/problems/set-03/) (Easy): At a training center, students lists students and enrollments records which course each studentid signed up for. A student may accidentally appear twice for …
+- [Combined menu across two branches](https://datagym.uz/en/problems/set-05/) (Easy): A restaurant has two branches with separate menus: menuchilonzor and menuyunusobod. A dish can appear at both branches at different prices, or twice on the s…
+- [Ordered this month and last month](https://datagym.uz/en/problems/set-06/) (Easy): A shop wants to reward repeat buyers. customers holds customers (some share the same name) and orders records orders with orderdate.
+- [Students who missed the coursework deadline](https://datagym.uz/en/problems/set-21/) (Easy): The deadline for the 'Algoritmlar' (Algorithms) coursework has passed. students lists students and submissions lists uploaded assignments (studentid, subject…
+- [Products stocked at only one branch](https://datagym.uz/en/problems/set-07/) (Medium): A store has two branches whose warehouse shipments are stored in chilonzorstock and yunusobodstock (the same product may appear in multiple rows).
+- [Combined online and in-store sales](https://datagym.uz/en/problems/set-08/) (Medium): An electronics retailer logs web orders in onlinesales and physical shop orders in storesales. Each row is one sale with product and amount (in thousands of …
+- [Department payroll with total row](https://datagym.uz/en/problems/set-09/) (Medium): The employees table stores each employee's name, department, and monthly salary.
+- [Exact matches across two imports](https://datagym.uz/en/problems/set-10/) (Medium): A clinic merged customer records from two sources: a legacy app (importa) and an online booking form (importb), each containing name, email, and phone (NULL …
+- [Price list diff](https://datagym.uz/en/problems/set-11/) (Medium): A store updates its price list daily: pricesyesterday and pricestoday (price may be NULL if not yet set).
+- [Active every month of Q1](https://datagym.uz/en/problems/set-12/) (Medium): An online learning platform stores accounts in users and daily login rows in logins (userid, logindate). Multiple logins on the same day produce multiple rows.
+- [Grant candidates](https://datagym.uz/en/problems/set-13/) (Medium): A training center tracks students, enrollments (course: 'SQL', 'Python', 'Excel', etc.), and certificates (earned from any course or contest).
+- [Most expensive and cheapest products](https://datagym.uz/en/problems/set-14/) (Medium): A stationery shop's products table stores items and their price (NULL if not yet priced — ignore unpriced items).
+- [Returned transfers](https://datagym.uz/en/problems/set-22/) (Medium): When someone accidentally transfers money to the wrong phone number, the recipient often sends the exact same amount back the same day.
+- [Completed all required courses](https://datagym.uz/en/problems/set-16/) (Hard): A training center has students, courses (required = 1 for mandatory courses, 0 for electives), and completions. A student who retook a course may have duplic…
+- [Identical shopping carts](https://datagym.uz/en/problems/set-17/) (Hard): The orderitems table lists products and quantities (qty) in each order. The same product may appear on multiple rows within one order.
+- [Reconcile bank and ledger payments](https://datagym.uz/en/problems/set-18/) (Hard): At month-end, an accountant reconciles bankpayments against ledgerentries. Only paidon and amount matter (id just identifies rows).
+- [Warehouse stock ledger](https://datagym.uz/en/problems/set-20/) (Hard): Warehouse inventory movements are split across receipts (incoming goods) and shipments (outgoing goods), both with positive qty.
+- [Publisher contributor report](https://datagym.uz/en/problems/set-23/) (Hard): A publisher tracks contributors in people and titles in books. Every book has an authorid, and translated books also have a translatorid (NULL for original U…
+
+## INSERT, UPDATE, DELETE
+
+- [Lesson: SQL INSERT, UPDATE, DELETE](https://datagym.uz/en/learn/dml/): Modifying data in SQL: adding rows with INSERT, auto-generated IDs, INSERT ... SELECT, UPDATE and pre-update values, percentages and integer division, CASE, updating from another table (UPDATE ... FROM), DELETE and NULL traps, removing duplicates, DELETE using WITH, upsert (ON CONFLICT), RETURNING, transactions, and PostgreSQL vs SQLite differences.
+  - [1. INSERT: adding rows](https://datagym.uz/en/learn/dml/)
+  - [2. UPDATE: changing existing rows](https://datagym.uz/en/learn/dml/update/)
+  - [3. DELETE: removing rows](https://datagym.uz/en/learn/dml/delete/)
+  - [4. Upsert: update on conflict](https://datagym.uz/en/learn/dml/upsert/)
+  - [5. Changing data safely](https://datagym.uz/en/learn/dml/xavfsiz/)
+- [Remove out-of-stock products](https://datagym.uz/en/problems/dml-01/) (Easy): A store is cleaning up its catalog. The products table holds items and their inventory count (stock).
+- [Raise drink prices](https://datagym.uz/en/problems/dml-02/) (Easy): A store is raising prices on beverages. The products table stores product names, category, and price (in UZS).
+- [Insert a new customer](https://datagym.uz/en/problems/dml-03/) (Easy): Store customers are stored in customers. The database generates id automatically (SERIAL in PostgreSQL, INTEGER PRIMARY KEY in SQLite).
+- [Delete users without an email](https://datagym.uz/en/problems/dml-04/) (Easy): The users table stores user names and email addresses. An old signup form skipped validation, leaving some accounts with NULL or an empty string ('') in email.
+- [Clean up email addresses](https://datagym.uz/en/problems/dml-05/) (Easy): Emails in users were entered manually, leaving stray leading or trailing spaces and mixed casing — making Aziz@Mail.uz and aziz@mail.uz look like different a…
+- [Shift the last three grades](https://datagym.uz/en/problems/dml-21/) (Easy): An electronic gradebook (journal) keeps each student's three most recent marks: mark1 (newest) through mark3 (oldest). Today's newly entered grade is staged …
+- [Recalculate exam grades](https://datagym.uz/en/problems/dml-07/) (Medium): Exam results are stored in results with score (0 to 100) and grade. The grading scale changed, so recalculate every row's grade:
+- [Apply discounts to prices](https://datagym.uz/en/problems/dml-08/) (Medium): The products table holds each item's price (in UZS) and discount (integer percent, 0 to 100).
+- [Update prices from supplier list](https://datagym.uz/en/problems/dml-09/) (Medium): A supplier sent updated prices loaded into pricechanges (productid, newprice), covering only a subset of the catalog.
+- [Archive delivered orders](https://datagym.uz/en/problems/dml-10/) (Medium): Older orders are being copied from orders into ordersarchive.
+- [Delete customers with no orders](https://datagym.uz/en/problems/dml-11/) (Medium): The customers table stores registered customers, and orders stores orders. Guest checkouts have customerid = NULL.
+- [Import new newsletter subscribers](https://datagym.uz/en/problems/dml-12/) (Medium): Existing newsletter subscribers live in subscribers (unique by email), and today's web form submissions are in signups.
+- [Fill missing delivery dates](https://datagym.uz/en/problems/dml-14/) (Medium): A courier service sets default delivery dates on orders (orderdate, city, deliverydate).
+- [Recalculate customer total spending](https://datagym.uz/en/problems/dml-15/) (Medium): The customers.totalspent column is stale and needs to be recalculated from orders.
+- [Prune unchanged market price logs](https://datagym.uz/en/problems/dml-22/) (Medium): A statistics clerk logs daily market prices in pricelog (product, loggedon, price in UZS — at most one entry per product per day), even on days when a price …
+- [Update warehouse stock from arrivals](https://datagym.uz/en/problems/dml-16/) (Hard): Current warehouse inventory is stored in stock (product unique, qty), and today's incoming deliveries are in arrivals (the same product may arrive in multipl…
+- [Keep only the last two orders](https://datagym.uz/en/problems/dml-17/) (Hard): A mobile app only displays each customer's two most recent orders; older rows in orders need to be pruned.
+- [Raise lowest salaries in each department](https://datagym.uz/en/problems/dml-18/) (Hard): A company is giving a 10% raise to the lowest-paid employee(s) in each department in employees (name, department, salary in UZS).
+- [Apply daily bank transfers](https://datagym.uz/en/problems/dml-19/) (Hard): A bank records daily money transfers in transfers (fromid, toid, amount) and account balances in accounts.
+- [Renumber playlist positions](https://datagym.uz/en/problems/dml-20/) (Hard): Songs in playlistsongs are ordered by position within each playlistid. Deletions and bugs left gaps (1, 2, 5, 9), duplicate positions, and NULL positions.
+
+## Data cleaning
+
+- [Lesson: SQL Data cleaning](https://datagym.uz/en/learn/clean/): Handling messy real-world data in SQL: normalizing NULL, empty strings, and whitespace, grouping with TRIM and LOWER, lookup tables, phone numbers, parsing numbers and mixed date formats from text, exact and key-based duplicates, overlapping intervals, cleaning tables with UPDATE and DELETE, and dialect differences.
+  - [1. Missing values](https://datagym.uz/en/learn/clean/)
+  - [2. Standardizing text](https://datagym.uz/en/learn/clean/matn/)
+  - [3. Formats](https://datagym.uz/en/learn/clean/format/)
+  - [4. Duplicates](https://datagym.uz/en/learn/clean/takror/)
+- [Households without a phone number](https://datagym.uz/en/problems/cln-01/) (Easy): A neighborhood clerk imported household records from Excel into households. Missing phone numbers ended up stored in three different ways: NULL, an empty str…
+- [Messy city names](https://datagym.uz/en/problems/cln-02/) (Easy): An online store's checkout form lets buyers type their city freely, producing variants like Toshkent, toshkent , and TOSHKENT.
+- [Prices written in text](https://datagym.uz/en/problems/cln-03/) (Easy): A market shop copied prices from Telegram posts into products.pricetext, leaving strings like 12 000 so'm, 8500, 15 000, 7000so'm, and 9 500 SO'M (with the c…
+- [Duplicate cash-register receipts](https://datagym.uz/en/problems/cln-04/) (Easy): During an internet outage, a shop's register retried uploading end-of-day receipts to receipts, inserting some receipts two or three times. Each copy got a n…
+- [Invalid student ages](https://datagym.uz/en/problems/cln-05/) (Easy): In a school roster (students), ages were typed by hand and contain junk values like 0, negative numbers, and 120. Only ages from 6 to 18 inclusive are valid;…
+- [Two branches, two date formats](https://datagym.uz/en/problems/cln-06/) (Easy): Visit logs from two clinic branches were merged into visits. The Toshkent branch wrote dates as 2026-03-05 (YYYY-MM-DD), while Samarqand wrote 05.03.2026 (DD…
+- [Standardize patient phone numbers](https://datagym.uz/en/problems/cln-07/) (Medium): A clinic's SMS reminder service only accepts 12-digit Uzbekistan numbers starting with '998' and no punctuation, like 998901234567.
+- [Normalize region names via lookup](https://datagym.uz/en/problems/cln-08/) (Medium): A courier form accepts free-text regions (Toshkent vil., toshkent viloyati, Tashkent region). Analysts built a regionaliases lookup mapping trimmed lowercase…
+- [Standardize SKU codes](https://datagym.uz/en/problems/cln-09/) (Medium): Warehouse SKUs in products.sku were typed inconsistently: ab-102, Ab 102, AB-102 . The standard format is uppercase, no leading or trailing spaces, and hyphe…
+- [Parcel weights in grams](https://datagym.uz/en/problems/cln-10/) (Medium): A post office recorded parcel weights in parcels.weighttext as free text: 2 kg, 500 g, 1.5kg, 750G, 3 KG. Units are 'kg' or 'g' (any casing, optional space b…
+- [Fix extra trailing zeros](https://datagym.uz/en/problems/cln-11/) (Medium): A cashier sometimes types one or two extra zeros when entering a sale total in sales.amount. The catalog total for each sale is qty products.price.
+- [Incomplete graduate surveys](https://datagym.uz/en/problems/cln-12/) (Medium): A university surveyed graduates with five questions (q1..q5) stored in surveys. Unanswered fields arrived as NULL, empty strings, spaces only, or a lone hyph…
+- [Duplicate loyalty cards per customer](https://datagym.uz/en/problems/cln-13/) (Medium): Shop customers ended up with multiple loyalty cards in cards because phone numbers were typed differently (+998 90 123 45 67, 901234567, 90 123-45-67). Every…
+- [Delete test accounts](https://datagym.uz/en/problems/cln-14/) (Medium): Before launch, developers created test accounts in users using emails on the test.uz or example.com domains (in any casing, such as QA@TEST.UZ). Match the ex…
+- [Reconcile mixed time zones](https://datagym.uz/en/problems/cln-15/) (Medium): A taxi service logs rides in rides with createdat stored as text (2026-03-05 21:00:00). App bookings (source = 'app') are recorded in UTC, while dispatcher b…
+- [Canonical drug spelling](https://datagym.uz/en/problems/cln-16/) (Hard): Pharmacy branches logged the same medication with different casing and extra spaces in sales (Paracetamol, paracetamol , PARACETAMOL).
+- [Students missing exam results](https://datagym.uz/en/problems/cln-17/) (Hard): Schools submitted an olympiad roster in pupils, while graders recorded scores in examresults using inconsistent name order, casing, and padding (Karimov Aziz…
+- [Consolidate duplicate patient charts](https://datagym.uz/en/problems/cln-18/) (Hard): Whenever clinic staff could not find a patient's chart in patients, they opened a new one, splitting the patient's visits across multiple IDs. Charts belong …
+- [Overlapping price periods](https://datagym.uz/en/problems/cln-19/) (Hard): A store tracks historical prices in priceperiods with inclusive dates validfrom and validto (validto IS NULL means still active).
+- [Deduplicate library membership cards](https://datagym.uz/en/problems/cln-20/) (Hard): Readers ended up with duplicate cards in members. A person is identified by their normalized passport (spaces removed, uppercase: AA 1234567, aa1234567, and …
+
+## Tables and constraints
+
+- [Lesson: SQL Tables and constraints](https://datagym.uz/en/learn/ddl/): CREATE TABLE and column types, CREATE TABLE ... AS SELECT, NOT NULL, DEFAULT, primary keys and auto-increment (SERIAL, INTEGER PRIMARY KEY), UNIQUE and NULLs, CHECK (ranges, lists, multi-column rules, NULL behavior), foreign keys (REFERENCES, ON DELETE CASCADE and SET NULL, self-references), naming constraints, and PostgreSQL vs SQLite differences.
+  - [1. CREATE TABLE](https://datagym.uz/en/learn/ddl/)
+  - [2. NOT NULL, DEFAULT, and keys](https://datagym.uz/en/learn/ddl/majburiy/)
+  - [3. UNIQUE and CHECK](https://datagym.uz/en/learn/ddl/qoidalar/)
+  - [4. Foreign keys](https://datagym.uz/en/learn/ddl/fk/)
+  - [5. Designing a table](https://datagym.uz/en/learn/ddl/loyiha/)
+- [Library books table](https://datagym.uz/en/problems/ddl-01/) (Easy): A library is moving its catalog into a database. Create a books table with:
+- [Product price and stock constraints](https://datagym.uz/en/problems/ddl-02/) (Easy): Create a products table for a store:
+- [Task list defaults](https://datagym.uz/en/problems/ddl-03/) (Easy): Create a tasks table for a team's to-do tracker:
+- [Unique usernames and optional emails](https://datagym.uz/en/problems/ddl-04/) (Easy): Create a users table for a website:
+- [Order status validation](https://datagym.uz/en/problems/ddl-05/) (Easy): Create an orders table for an online store:
+- [Prevent orphan orders](https://datagym.uz/en/problems/ddl-06/) (Easy): The database already contains a customers table. Create an orders table for their orders:
+- [Favorite products join table](https://datagym.uz/en/problems/ddl-07/) (Easy): Users can bookmark favorite products. Create a favorites table with:
+- [Auto-incrementing member IDs](https://datagym.uz/en/problems/ddl-08/) (Medium): Create a members table for a gym:
+- [School timetable constraints](https://datagym.uz/en/problems/ddl-09/) (Medium): Create a timetable table for a school schedule:
+- [Promotion date bounds](https://datagym.uz/en/problems/ddl-10/) (Medium): Create a promotions table for store sales:
+- [Cascading order items](https://datagym.uz/en/problems/ddl-11/) (Medium): The database already has an orders table. Create orderitems for each order's line items:
+- [Unassign employees when a department closes](https://datagym.uz/en/problems/ddl-12/) (Medium): The database already has a departments table. Create an employees table:
+- [Self-referencing managers table](https://datagym.uz/en/problems/ddl-13/) (Medium): Store employees and their managers in a single staff table:
+- [Frozen monthly city sales snapshot](https://datagym.uz/en/problems/ddl-14/) (Medium): At month-end, build a static snapshot table citysales from customers and orders with:
+- [Product reviews table](https://datagym.uz/en/problems/ddl-15/) (Medium): The database has a products table. Create a reviews table for buyer feedback:
+- [Promo codes table](https://datagym.uz/en/problems/ddl-16/) (Medium): Create a promocodes table:
+- [Hotel bookings schema](https://datagym.uz/en/problems/ddl-17/) (Hard): The database already has rooms and guests. Create a bookings table:
+- [Wallets and credit limits](https://datagym.uz/en/problems/ddl-18/) (Hard): A payments app already has a users table. Create a wallets table:
+- [Client tier and conditional rules](https://datagym.uz/en/problems/ddl-19/) (Hard): Create a clients table for a wholesale store:
+- [Course enrollments and completion score](https://datagym.uz/en/problems/ddl-20/) (Hard): The database already has students and courses. Create an enrollments table:
+
+## Indexes and performance
+
+- [Lesson: SQL Indexes and performance](https://datagym.uz/en/learn/index/): Why queries get slow and how to speed them up: EXPLAIN and EXPLAIN QUERY PLAN, CREATE INDEX, ranges and sorting, UNIQUE indexes, multi-column indexes and column order, covering indexes, expression and partial indexes, when indexes aren't used, write overhead, and rewriting correlated subqueries with window functions and GROUP BY.
+  - [1. What an index is](https://datagym.uz/en/learn/index/)
+  - [2. CREATE INDEX](https://datagym.uz/en/learn/index/create/)
+  - [3. Multi-column indexes](https://datagym.uz/en/learn/index/tarkibiy/)
+  - [4. When indexes stop working](https://datagym.uz/en/learn/index/ishlamaydi/)
+  - [5. Rewriting the query](https://datagym.uz/en/learn/index/qayta/)
+- [Previous register receipt](https://datagym.uz/en/problems/idx-01/) (Easy): A store register logs every sale in receipts. The owner wants to measure idle gaps between checkouts by pairing each receipt with the timestamp of the previo…
+- [Look up caller count](https://datagym.uz/en/problems/idx-02/) (Easy): When a call arrives, a call-center screen displays how many customers share that phone number (0 = new caller, 1 = known customer, 1 = shared family number).…
+- [Case-insensitive email lookup](https://datagym.uz/en/problems/idx-03/) (Easy): Shoppers can check out as guests and type their email in any casing (Aziz@Mail.uz, aziz@mail.uz). Emails in users also have mixed casing, though they are uni…
+- [Next temperature reading](https://datagym.uz/en/problems/idx-05/) (Easy): A greenhouse sensor sends temperature readings to readings. Network delays mean rows arrive out of order, so id order does not match measuredat order.
+- [Pricier than category average](https://datagym.uz/en/problems/idx-06/) (Easy): A clothing store's products table holds each item's category and price. Find all products priced strictly above the average price of their own category.
+- [Marathon chip-time ranking](https://datagym.uz/en/problems/idx-21/) (Easy): Toshkent Marathon runners start in waves 5 minutes apart. In runners, startsec and finishsec record when each runner crossed the start and finish lines (in s…
+- [Customer's previous order](https://datagym.uz/en/problems/idx-07/) (Medium): Marketing wants each order paired with the timestamp of that customer's previous non-cancelled order (status < 'bekor', or NULL if none). The query is fixed:
+- [Running account balance](https://datagym.uz/en/problems/idx-08/) (Medium): The transactions table records bank account operations (amount positive for deposits, negative for withdrawals), processed in id order starting from balance …
+- [Last warning before each error](https://datagym.uz/en/problems/idx-09/) (Medium): Server logs live in logs with level equal to 'info', 'warn', or 'error'. On-call engineers pair each error with the timestamp of the most recent preceding wa…
+- [Daily order counts](https://datagym.uz/en/problems/idx-11/) (Medium): The days table holds a calendar of report dates (day), and orders logs orders with timestamps (createdat). Count how many orders were placed on each calendar…
+- [Exchange rate at payment time](https://datagym.uz/en/problems/idx-12/) (Medium): A bank stores currency rates in rates: each rate takes effect at validfrom and lasts until the next rate for that currency. Foreign-currency payments live in…
+- [Customer orders vs payments](https://datagym.uz/en/problems/idx-13/) (Medium): A wholesaler tracks customer orders and payments. For each customer in customers, compute their total order amount (ordered) and total payment amount (paid),…
+- [Duplicate accounts by email](https://datagym.uz/en/problems/idx-14/) (Medium): Without case-insensitive validation, some users signed up twice in users (Aziz@Mail.uz and aziz@mail.uz). Find every account whose email (ignoring case) appe…
+- [Sensor reading delta](https://datagym.uz/en/problems/idx-15/) (Medium): Multiple sensors write measurements to readings (sensorid, measuredat, value), sometimes arriving late so id order does not match measuredat. For each readin…
+- [Math olympiad qualifiers](https://datagym.uz/en/problems/idx-22/) (Medium): The contestants table holds regional math olympiad scores (region, school, score). School names are only unique within a region — 12-maktab exists in both To…
+- [Last warning per device](https://datagym.uz/en/problems/idx-17/) (Hard): Four thousand devices write to logs (deviceid, level in 'info'/'warn'/'error', createdat). This fixed query finds each error's most recent preceding warning …
+- [Which shift made each sale](https://datagym.uz/en/problems/idx-18/) (Hard): Cashier shifts are stored in shifts with startedat (inclusive) and endedat (exclusive). Shifts never overlap, though gaps (breaks) may exist between them.
+- [Active user email index](https://datagym.uz/en/problems/idx-20/) (Hard): Deleted accounts stay in users with a non-null deletedat, and users may re-register with the same email later. Active accounts (deletedat IS NULL) have uniqu…
+- [Ambulance 90th percentile arrival time](https://datagym.uz/en/problems/idx-23/) (Hard): An ambulance service reports quarterly response times from calls (district, arrivalmin). Cancelled calls have arrivalmin = NULL and are ignored.
+- [ATM cash refill alert](https://datagym.uz/en/problems/idx-24/) (Hard): An ATM cassette holds 200 million UZS, and an alert triggers whenever withdrawals over the trailing 24 hours exceed 150,000,000 UZS.
+
+## Interview problems
+
+- [Lesson: SQL Breaking down complex queries](https://datagym.uz/en/learn/interview/): How to tackle long SQL interview questions: defining the grain of one output row, listing every rule, avoiding JOIN fan-out, building and verifying one CTE at a time, and an edge-case checklist for empty groups, duplicates, ties, and NULLs.
+  - [1. Plan before typing](https://datagym.uz/en/learn/interview/)
+  - [2. Step by step](https://datagym.uz/en/learn/interview/bosqich/)
+  - [3. Edge cases](https://datagym.uz/en/learn/interview/chekka/)
+  - [4. In the interview](https://datagym.uz/en/learn/interview/intervyu/)
+- [Order cancellation rate by city](https://datagym.uz/en/problems/int-04/) (Easy): A food delivery service tracks order outcomes in orders (city, customer, status in 'delivered', 'cancelled', or 'inprogress', and amount).
+- [Monthly active drivers](https://datagym.uz/en/problems/int-10/) (Easy): A taxi service tracks monthly driver activity in rides (driverid, requestedat, status 'completed' or 'cancelled', fare in UZS).
+- [Revenue per mobile tariff](https://datagym.uz/en/problems/int-13/) (Easy): A mobile carrier tracks plans in tariffs (name, monthlyfee in UZS) and customers in subscribers (tariffid, status 'active' or 'blocked').
+- [Duplicate course enrollments](https://datagym.uz/en/problems/int-16/) (Easy): A billing bug enrolled some students into the same course multiple times. The database has students (many students share the same name), courses, and enrollm…
+- [Second-price auction](https://datagym.uz/en/problems/int-21/) (Easy): An online auction for a used Damas logs bids in bids (bidder, amount in UZS). A bidder may raise their bid multiple times — only their highest bid counts.
+- [Teachers with unpaid classes](https://datagym.uz/en/problems/int-23/) (Easy): At a training center, teachers run classes (teacherid), and students pay into payments (classid, amount, refunded: 1 if refunded, 0 otherwise). Unassigned pa…
+- [Running account statement](https://datagym.uz/en/problems/int-02/) (Medium): Prepare an account statement from transactions: each row has accountid, kind ('deposit' or 'withdrawal'), positive amount (in UZS), and createdat. Accounts s…
+- [Courier's busiest day](https://datagym.uz/en/problems/int-05/) (Medium): A delivery service stores couriers and orders (courierid, orderdate, status 'delivered' or 'cancelled').
+- [Billed call minutes by type](https://datagym.uz/en/problems/int-14/) (Medium): A telecom operator bills calls from subscribers and calls (calltype in 'local', 'intercity', or 'international', and durationsec).
+- [First and last course per student](https://datagym.uz/en/problems/int-17/) (Medium): An online learning platform wants to see each student's starting and latest course across students, courses, and enrollments (studentid, courseid, enrolledon).
+- [New and returning clinic patients](https://datagym.uz/en/problems/int-19/) (Medium): A private clinic monitors monthly patient mix across patients and appointments (patientid, apptdate, status in 'done', 'cancelled', or 'noshow'). Only 'done'…
+- [Longest gap between patient visits](https://datagym.uz/en/problems/int-20/) (Medium): A clinic monitors chronic patients across patients and appointments (patientid, apptdate, status in 'done', 'cancelled', or 'noshow'). Only 'done' appointmen…
+- [Top two films per genre](https://datagym.uz/en/problems/int-24/) (Medium): A cinema wants to highlight the top-grossing films in each genre across films (genre, title), sessions (filmid), and tickets (sessionid, price, refunded: 1 o…
+- [On-time passenger flight rate](https://datagym.uz/en/problems/int-25/) (Medium): An airport publishes daily on-time departure rates for passenger flights using aircraft (iscargo: 1 for cargo, 0 for passenger) and flights (aircraftid, sche…
+- [Longest delivery work streak](https://datagym.uz/en/problems/int-06/) (Hard): A delivery service wants to reward couriers with the longest unbroken run of consecutive working days. couriers lists couriers, and orders lists deliveries (…
+- [Seller return rate](https://datagym.uz/en/problems/int-09/) (Hard): A marketplace tracks seller quality across sellers, products (sellerid), orders (productid, qty), and returns (orderid, qty). A buyer can return items from t…
+- [Vaccine freezer telemetry gaps](https://datagym.uz/en/problems/int-22/) (Hard): Vaccine warehouse freezers transmit temperature readings every 5 minutes into readings (fridgeid, sentat without seconds, temp).
+- [Year-over-year train ticket sales](https://datagym.uz/en/problems/int-26/) (Hard): A railway operator compares monthly demand against the same month a year earlier because travel is seasonal (spring holidays in March, summer vacations). tic…
+- [On-time first installment payment](https://datagym.uz/en/problems/int-27/) (Hard): An appliance store sells electronics on installment plans recorded in contracts (signedon, amount) and payments (contractid, paidon, amount). Payments never …
+- [Hiring pipeline funnel](https://datagym.uz/en/problems/int-28/) (Hard): A tech company tracks recruiting milestones in events (candidateid, stage, happenedon) across four ordered stages: 'applied', 'screen', 'interview', and 'off…
